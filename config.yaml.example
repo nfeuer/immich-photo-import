@@ -1,0 +1,186 @@
+# Immich Photo Import Tool Configuration
+# Copy this file to config.yaml and update with your settings
+
+# Immich Server Configuration
+immich:
+  # Server URL (e.g., http://localhost:2283 or https://immich.example.com)
+  server_url: "http://localhost:2283"
+
+  # API Key (generate in Immich: Account Settings > API Keys)
+  api_key: "YOUR_API_KEY_HERE"
+
+  # Device ID (unique identifier for this import source)
+  device_id: "immich-import-tool"
+
+# Import Settings
+import:
+  # Source directory to import from
+  source_directory: "/path/to/photos"
+
+  # Import mode: single, continuous, watch
+  mode: "single"
+
+  # Batch size (number of files to process at once)
+  batch_size: 50
+
+  # Rate limiting (uploads per second, 0 = unlimited)
+  rate_limit: 5
+
+  # Resume interrupted imports
+  resume_enabled: true
+
+  # Skip already imported files
+  skip_imported: true
+
+# Metadata Preservation
+metadata:
+  # Preserve EXIF data
+  preserve_exif: true
+
+  # Preserve GPS coordinates
+  preserve_gps: true
+
+  # Preserve original timestamps
+  preserve_timestamps: true
+
+  # Preserve file creation dates
+  preserve_creation_date: true
+
+  # Extract metadata from sidecar files (.json, .xmp)
+  use_sidecar_files: true
+
+# Organization Settings
+organization:
+  # Auto-organize by date (year/month/day structure)
+  organize_by_date: false
+
+  # Preserve original folder structure
+  preserve_folder_structure: true
+
+  # Create albums from folders
+  create_albums_from_folders: true
+
+  # Album naming strategy: folder_name, path, custom
+  album_naming: "folder_name"
+
+  # Auto-tag based on metadata
+  auto_tag: true
+
+  # User to assign imports to (leave empty for API key owner)
+  assign_to_user: ""
+
+# Deduplication Settings
+deduplication:
+  # Enable duplicate detection
+  enabled: true
+
+  # Detection method: hash, perceptual, both
+  method: "both"
+
+  # Action on duplicate: skip, keep, report
+  on_duplicate: "skip"
+
+  # Generate duplicate report
+  generate_report: true
+
+  # Perceptual hash threshold (0-64, lower = more similar)
+  perceptual_threshold: 10
+
+# Google Photos Takeout Settings
+google_takeout:
+  # Enable Google Photos Takeout parsing
+  enabled: false
+
+  # Takeout directory
+  takeout_directory: "/path/to/google-takeout"
+
+  # Merge JSON metadata with photos
+  merge_metadata: true
+
+  # Handle modified photos (edited versions)
+  import_edited: true
+
+# Progress & Logging
+progress:
+  # Enable progress tracking
+  enabled: true
+
+  # Progress database file
+  database_file: ".import_progress.db"
+
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
+
+  # Log file
+  log_file: "import.log"
+
+  # Enable web UI for progress tracking
+  web_ui_enabled: false
+  web_ui_port: 8080
+
+# File Filters
+filters:
+  # Supported image formats
+  image_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .gif
+    - .bmp
+    - .tiff
+    - .tif
+    - .webp
+    - .heic
+    - .heif
+
+  # Supported video formats
+  video_extensions:
+    - .mp4
+    - .mov
+    - .avi
+    - .mkv
+    - .webm
+    - .m4v
+    - .3gp
+    - .mpg
+    - .mpeg
+
+  # Exclude patterns (glob patterns)
+  exclude_patterns:
+    - ".*"  # Hidden files
+    - "Thumbs.db"
+    - ".DS_Store"
+
+  # Minimum file size (bytes, 0 = no limit)
+  min_file_size: 1024
+
+  # Maximum file size (bytes, 0 = no limit)
+  max_file_size: 0
+
+# Error Handling
+error_handling:
+  # Continue on error
+  continue_on_error: true
+
+  # Max retries for failed uploads
+  max_retries: 3
+
+  # Retry delay (seconds)
+  retry_delay: 5
+
+  # Create error report
+  error_report: true
+
+  # Error report file
+  error_report_file: "errors.log"
+
+# Validation
+validation:
+  # Verify upload after import
+  verify_upload: true
+
+  # Verify file integrity (checksum)
+  verify_integrity: true
+
+  # Post-import validation report
+  validation_report: true

@@ -1,0 +1,58 @@
+# Configuration files with sensitive data
+config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Progress tracking
+.import_progress.db
+.import_progress.db-journal
+
+# Logs
+*.log
+import.log
+google-takeout-parse.log
+deduplicate.log
+fix-metadata.log
+
+# Reports
+duplicate_report.json
+errors.log
+album_mapping.json
+
+# Test data
+test_photos/
+test_output/
